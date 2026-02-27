@@ -158,10 +158,10 @@ def _extract_method_signature(
                 if fget is not None:
                     try:
                         hints = get_type_hints(fget, include_extras=True)
-                    except Exception:
+                    except (NameError, TypeError, AttributeError):
                         try:
                             hints = fget.__annotations__
-                        except Exception:
+                        except AttributeError:
                             hints = {}
                     return_type = hints.get("return", inspect.Parameter.empty)
                     return {
@@ -182,11 +182,11 @@ def _extract_method_signature(
     # Try to get type hints first (resolves forward references)
     try:
         hints = get_type_hints(func, include_extras=True)
-    except Exception:
+    except (NameError, TypeError, AttributeError):
         # Fall back to raw annotations if get_type_hints fails
         try:
             hints = func.__annotations__
-        except Exception:
+        except AttributeError:
             hints = {}
 
     try:
@@ -445,11 +445,19 @@ def _diff_signatures(
 
                 for param in sorted(set(snap_params.keys()) & set(curr_params.keys())):
                     if snap_params[param] != curr_params[param]:
-                        changes.append(
-                            f"changed param {param}: "
-                            f"{snap_params[param].get('type')} -> "
-                            f"{curr_params[param].get('type')}"
-                        )
+                        old_type = snap_params[param].get("type")
+                        new_type = curr_params[param].get("type")
+                        if old_type != new_type:
+                            changes.append(
+                                f"changed param {param}: {old_type} -> {new_type}"
+                            )
+                        else:
+                            old_default = snap_params[param].get("default")
+                            new_default = curr_params[param].get("default")
+                            changes.append(
+                                f"changed param {param} default: "
+                                f"{old_default} -> {new_default}"
+                            )
 
                 if changes:
                     change_detail = "; ".join(changes)
