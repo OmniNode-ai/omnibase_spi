@@ -23,6 +23,11 @@ requirements:
     acceptance:
       - id: "AC3"
         statement: "AC3: .github/workflows/dev-merge-tag.yml triggers only on push to dev, and its tag step, run against a throwaway repository with a +05:30 committer date, pushes one lightweight tag named dev-<committer time in UTC>-<sha12> at the commit, pushes nothing on a second run or when a dev tag for that sha already exists, pushes nothing in a dry run, and refuses a value that is not a full sha -- falsifier: uv run pytest tests/ci/test_dev_merge_tag_workflow_omn19998.py -q fails at the merge base, where the workflow does not exist"
+  - id: req-omn19998-compat-removed-omnibase-spi
+    statement: 'RULING 2026-11-15T17:59:49Z retires omnibase_compat from every repository: omnibase_spi''s .github tree (bar the dep-provenance retirement guard) and architecture-handshakes names no omnibase_compat or omnibase-compat; the retirement guards and history references stay.'
+    acceptance:
+      - id: AC4
+        statement: 'AC4: omnibase_spi''s .github tree (bar the dep-provenance retirement guard) and architecture-handshakes name no omnibase_compat or omnibase-compat outside a retirement guard -- falsifier: uv run python -c ''import pathlib,re; roots=[".github", "architecture-handshakes"]; skip=".github/workflows/dep-provenance-gate.yml"; hits=[str(p) for r in roots for p in (pathlib.Path(r).rglob("*") if pathlib.Path(r).is_dir() else [pathlib.Path(r)]) if p.is_file() and str(p) != skip and re.search(r"omnibase[_-]compat", p.read_text(errors="ignore"), re.I)]; assert not hits, hits'' fails at the merge base, where those files still name it'
 evidence_requirements:
   - kind: "tests"
     description: "The doc-drift suite reads every markdown doc under the repo's doc globs for a hard-coded version badge and for the PyPI-backed Version badge."
@@ -30,6 +35,9 @@ evidence_requirements:
   - kind: "tests"
     description: "The placement tests read every workflow file for the fleet fallback and a computed runs-on, the ci.yml job, .pre-commit-config.yaml and the CI Summary wiring."
     command: "uv run pytest tests/ci/test_public_runner_placement_omn19998.py -q"
+  - kind: tests
+    description: The files named by the compat-removal requirement name no omnibase_compat or omnibase-compat.
+    command: uv run python -c 'import pathlib,re; roots=[".github", "architecture-handshakes"]; skip=".github/workflows/dep-provenance-gate.yml"; hits=[str(p) for r in roots for p in (pathlib.Path(r).rglob("*") if pathlib.Path(r).is_dir() else [pathlib.Path(r)]) if p.is_file() and str(p) != skip and re.search(r"omnibase[_-]compat", p.read_text(errors="ignore"), re.I)]; assert not hits, hits'
 emergency_bypass:
   enabled: false
   justification: ""
@@ -65,3 +73,12 @@ dod_evidence:
         check_value: >-
           gh api "repos/OmniNode-ai/omnibase_spi/contents/.github/workflows/dev-merge-tag.yml?ref=$(git rev-parse HEAD)" --jq .content | base64 -d | awk '/branches: \[dev\]/{a=1} /git push origin "refs\/tags\//{b=1} END{exit !(a&&b)}'
         cwd: "."
+  - id: dod-omn19998-compat-removed-omnibase-spi
+    description: 'AC4: omnibase_spi''s .github tree (bar the dep-provenance retirement guard) and architecture-handshakes name no omnibase_compat or omnibase-compat'
+    source: manual
+    checks:
+      - check_type: command
+        check_value: uv run python -c 'import pathlib,re; roots=[".github", "architecture-handshakes"]; skip=".github/workflows/dep-provenance-gate.yml"; hits=[str(p) for r in roots for p in (pathlib.Path(r).rglob("*") if pathlib.Path(r).is_dir() else [pathlib.Path(r)]) if p.is_file() and str(p) != skip and re.search(r"omnibase[_-]compat", p.read_text(errors="ignore"), re.I)]; assert not hits, hits'
+        cwd: ${OMNI_HOME}/omnibase_spi
+    binds_ac:
+      - AC4
