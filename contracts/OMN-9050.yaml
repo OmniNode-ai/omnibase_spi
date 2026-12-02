@@ -30,3 +30,12 @@ dod_evidence:
         check_value: uv run --frozen pytest tests/ci/test_core_pin_floor_omn9050.py -q --no-cov
     binds_ac:
       - AC1
+  - id: dod-omn9050-spdx-hook-core-cli
+    description: 'AC1: the lock pins omnibase-core 0.47.84 or newer and the SPDX hook sets ONEX_CLI_SHOW_ALL_COMMANDS=1, so the spdx command resolves; at the merge base the lock is 0.47.76 and the check fails.'
+    source: manual
+    binds_ac:
+      - AC1
+    checks:
+      - check_type: test_passes
+        check_value: uv run --frozen pytest tests/ci/test_spdx_hook_core_cli_omn9050.py -q --no-cov
+        cwd: ${OMNI_HOME}/omnibase_spi
