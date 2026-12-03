@@ -33,7 +33,7 @@ emergency_bypass:
 dod_evidence:
   - id: dod-omn26670-ac1-install-import-collect
     description: >-
-      ci.yml calls core's reusable consumer install check with omnibase-spi as the candidate, pinned to a dev-merge tag.
+      CI calls core's reusable with omnibase-spi as the candidate and checks out the node at the same dev-merge tag. Required CI Summary accepts only a successful consumer install check.
     source: manual
     binds_ac:
       - AC1
@@ -61,7 +61,7 @@ dod_evidence:
         check_value: uv run --frozen pytest tests/ci/test_consumer_install_check_omn26670.py -k ac3 -q --no-cov
         cwd: .
   - id: dod-omn26670-ac4-bound-and-docs-only
-    description: The bound is read from the overlay, and both CI jobs are skipped when zone-filter reports a docs-only diff.
+    description: A docs-only diff tells the core reusable to skip the consumer installs. The runtime budget is defined in the core overlay.
     source: manual
     binds_ac:
       - AC4
