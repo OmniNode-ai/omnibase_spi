@@ -1,0 +1,2 @@
+{"kind":"run","validator_name":"no-hardcoded-topics","report_ref":"48710c75-1c50-4be8-a483-12d8c4b0c24f","emitted_at":"2026-12-02T11:11:10.214117+00:00","verdict":"PASS","fired_count":0,"severity":null,"rule_name":null,"location":null}
+{"kind":"run","validator_name":"no-hardcoded-topics","report_ref":"378ca363-af8a-4905-ac2b-555437c192a6","emitted_at":"2026-12-02T11:11:31.136401+00:00","verdict":"PASS","fired_count":0,"severity":null,"rule_name":null,"location":null}
