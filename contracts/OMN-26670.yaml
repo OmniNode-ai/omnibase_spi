@@ -25,7 +25,7 @@ requirements:
 evidence_requirements:
   - kind: tests
     description: The consumer install check tests for AC1 to AC4 pass at the head and fail at the merge base, where the node does not exist.
-    command: uv run pytest tests/ci/test_consumer_install_check_omn26670.py -q --no-cov -n 0
+    command: uv run --frozen pytest tests/ci/test_consumer_install_check_omn26670.py -q --no-cov
 emergency_bypass:
   enabled: false
   justification: ""
@@ -35,41 +35,37 @@ dod_evidence:
     description: >-
       ci.yml calls core's reusable consumer install check with omnibase-spi as the candidate, pinned to a dev-merge tag.
     source: manual
-    execution_scope: hosted_and_local
     binds_ac:
       - AC1
     checks:
       - check_type: test_passes
-        check_value: uv run pytest tests/ci/test_consumer_install_check_omn26670.py -k ac1 -q --no-cov -n 0
+        check_value: uv run --frozen pytest tests/ci/test_consumer_install_check_omn26670.py -k ac1 -q --no-cov
         cwd: .
   - id: dod-omn26670-ac2-names-all-three
     description: A failure line carries consumer, import statement and missing name, for entry points and for collection.
     source: manual
-    execution_scope: hosted_and_local
     binds_ac:
       - AC2
     checks:
       - check_type: test_passes
-        check_value: uv run pytest tests/ci/test_consumer_install_check_omn26670.py -k ac2 -q --no-cov -n 0
+        check_value: uv run --frozen pytest tests/ci/test_consumer_install_check_omn26670.py -k ac2 -q --no-cov
         cwd: .
   - id: dod-omn26670-ac3-replay
     description: >-
       The replay of 0.47.77 is core's test; here the caller passes only the candidate and the docs-only scope, so it cannot narrow the consumers the replay covers.
     source: manual
-    execution_scope: hosted_and_local
     binds_ac:
       - AC3
     checks:
       - check_type: test_passes
-        check_value: uv run pytest tests/ci/test_consumer_install_check_omn26670.py -k ac3 -q --no-cov -n 0
+        check_value: uv run --frozen pytest tests/ci/test_consumer_install_check_omn26670.py -k ac3 -q --no-cov
         cwd: .
   - id: dod-omn26670-ac4-bound-and-docs-only
     description: The bound is read from the overlay, and both CI jobs are skipped when zone-filter reports a docs-only diff.
     source: manual
-    execution_scope: hosted_and_local
     binds_ac:
       - AC4
     checks:
       - check_type: test_passes
-        check_value: uv run pytest tests/ci/test_consumer_install_check_omn26670.py -k ac4 -q --no-cov -n 0
+        check_value: uv run --frozen pytest tests/ci/test_consumer_install_check_omn26670.py -k ac4 -q --no-cov
         cwd: .
