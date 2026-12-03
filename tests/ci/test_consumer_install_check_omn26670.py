@@ -47,6 +47,31 @@ def test_ac1_the_job_calls_the_core_reusable_with_omnibase_spi_as_the_candidate(
     )
     assert DEV_TAG.match(ref), ref
     assert job["with"]["candidate-distribution"] == "omnibase-spi"
+    assert job["with"]["omnibase-core-ref"] == ref
+
+
+@pytest.mark.parametrize(
+    "result", ["success", "failure", "cancelled", "skipped", "", "unexpected"]
+)
+def test_ac1_ci_summary_accepts_only_consumer_check_success(result: str) -> None:
+    summary = _jobs()["ci-summary"]
+    assert "consumer-install-check" in summary["needs"]
+    assert summary["if"] == "always()"
+
+    step = summary["steps"][0]
+    result_key = "CONSUMER_INSTALL_CHECK_RESULT"
+    assert step["env"][result_key] == "${{ needs.consumer-install-check.result }}"
+    env = {**os.environ, **dict.fromkeys(step["env"], "success"), result_key: result}
+    run = subprocess.run(
+        [_BASH, "-e", "-c", step["run"]],
+        env=env,
+        capture_output=True,
+        text=True,
+        timeout=10,
+        check=False,
+    )
+    assert (run.returncode == 0) == (result == "success"), run.stdout + run.stderr
+    assert "consumer-install-check" in run.stdout
 
 
 def test_ac2_the_call_cannot_soften_the_nodes_failure() -> None:
@@ -149,6 +174,10 @@ def test_ac4_no_resolvable_base_runs_the_check(repo: Path) -> None:
 
 
 def test_ac3_the_caller_cannot_narrow_the_consumers_the_core_replay_covers() -> None:
-    """Core's replay of 0.47.77 fails the check; the call here passes only the candidate and the scope."""
+    """The caller passes the candidate, scope and pinned core ref used for the replay."""
     job = _jobs()["consumer-install-check"]
-    assert set(job["with"]) == {"candidate-distribution", "docs-only"}
+    assert set(job["with"]) == {
+        "candidate-distribution",
+        "docs-only",
+        "omnibase-core-ref",
+    }
