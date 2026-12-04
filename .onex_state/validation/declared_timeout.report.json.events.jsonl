@@ -1,0 +1,3 @@
+{"kind":"run","validator_name":"declared_timeout","report_ref":"744967dc-a12c-4824-a743-cfd49424c42e","emitted_at":"2026-12-03T20:45:41.562964+00:00","verdict":"PASS","fired_count":0,"severity":null,"rule_name":null,"location":null}
+{"kind":"run","validator_name":"declared_timeout","report_ref":"64ff7fee-15a1-409d-b996-81170b12012e","emitted_at":"2026-12-03T20:45:54.929517+00:00","verdict":"PASS","fired_count":0,"severity":null,"rule_name":null,"location":null}
+{"kind":"run","validator_name":"declared_timeout","report_ref":"10a16c98-d50c-452c-9eea-6919659fe281","emitted_at":"2026-12-03T20:46:06.039284+00:00","verdict":"PASS","fired_count":0,"severity":null,"rule_name":null,"location":null}

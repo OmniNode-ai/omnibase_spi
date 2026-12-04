@@ -1,0 +1,3 @@
+{"kind":"run","validator_name":"shape-gate-independence","report_ref":"66f56bac-a7c1-42b9-8c4b-17be5b0e3257","emitted_at":"2026-12-03T20:45:42.001674+00:00","verdict":"PASS","fired_count":0,"severity":null,"rule_name":null,"location":null}
+{"kind":"run","validator_name":"shape-gate-independence","report_ref":"9b9424dc-38f3-44aa-8535-b179afe795a8","emitted_at":"2026-12-03T20:45:55.514397+00:00","verdict":"PASS","fired_count":0,"severity":null,"rule_name":null,"location":null}
+{"kind":"run","validator_name":"shape-gate-independence","report_ref":"9bf2feb6-a4dd-4164-92ca-f28f9bf0448e","emitted_at":"2026-12-03T20:46:12.905891+00:00","verdict":"PASS","fired_count":0,"severity":null,"rule_name":null,"location":null}

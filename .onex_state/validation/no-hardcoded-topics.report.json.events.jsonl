@@ -1,0 +1,3 @@
+{"kind":"run","validator_name":"no-hardcoded-topics","report_ref":"d7ba435a-3aae-423a-94d1-00b522deeff0","emitted_at":"2026-12-03T20:45:45.290631+00:00","verdict":"PASS","fired_count":0,"severity":null,"rule_name":null,"location":null}
+{"kind":"run","validator_name":"no-hardcoded-topics","report_ref":"14fd8b99-1338-4451-8a38-a63b730c832f","emitted_at":"2026-12-03T20:45:58.647048+00:00","verdict":"PASS","fired_count":0,"severity":null,"rule_name":null,"location":null}
+{"kind":"run","validator_name":"no-hardcoded-topics","report_ref":"f63d56cd-0d2f-404e-bfb3-301eff3b99b5","emitted_at":"2026-12-03T20:46:19.861264+00:00","verdict":"PASS","fired_count":0,"severity":null,"rule_name":null,"location":null}
