@@ -13,6 +13,11 @@ context:
         criterion_hash: 9ecaf16696a947e627273e2a905309372c53b854a079b4e152d0e6df9181d1f1
         proposed_by: lane=dod-closeout-bind-2026-11-30T0545Z-c2
         accepted_by: lane=dod-closeout-accept-2026-11-30T0545Z-c2
+    dod-omn23517-ac1-accepted-20261204t1345z:
+      - label: AC1
+        criterion_hash: dee5a4f712133d354e8ce33594ae2c701eec159fe252c74991d9f20d3789e945
+        proposed_by: lane=dod-closeout-bind-2026-12-04T1345Z-c2
+        accepted_by: lane=dod-closeout-accept-2026-12-04T1345Z-c2
 requirements:
   - id: "req-omn23517-retain-run-artifacts-request"
     statement: "omnibase_spi must declare the request of the retain_run_artifacts provisioning step as a frozen wire model, so a transport in omnimarket can implement the step the remote-lane runner script performs."
@@ -54,3 +59,11 @@ dod_evidence:
         check_value: "uv run pytest tests/unit/protocols/conformance/test_lane_retain_request.py -q --no-cov -p no:randomly"
         cwd: "."
     binds_ac: ["AC2"]
+  - id: "dod-omn23517-ac1-accepted-20261204t1345z"
+    description: "AC1: the request model exists with its fields, the protocol and the in-memory adapter take it, and the signature snapshot names it."
+    source: "manual"
+    checks:
+      - check_type: "test_passes"
+        check_value: "uv run pytest tests/unit/protocols/conformance/test_lane_retain_request.py tests/unit/protocols/conformance/test_conformance.py tests/test_protocol_snapshot.py -q --no-cov -p no:randomly"
+        cwd: "."
+    binds_ac: ["AC1"]
