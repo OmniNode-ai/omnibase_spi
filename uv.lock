@@ -652,7 +652,7 @@ wheels = [
 
 [[package]]
 name = "omnibase-core"
-version = "0.47.81"
+version = "0.47.86"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "blake3" },
@@ -671,9 +671,9 @@ dependencies = [
     { name = "tree-sitter" },
     { name = "tree-sitter-python" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/d1/ca/54ec321dda10b866fb1aed9d2fdfd2d483abb71054de2a0f922cbcebafae/omnibase_core-0.47.81.tar.gz", hash = "sha256:d453de2c399a5e50992af35046096639ab78c1f3f9c138292a12185abe868c2f", size = 12996083, upload-time = "2026-11-26T08:17:15.418Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/d2/3d/12fb69fbeb5ae770ae128752628821f86bc2d8a1ef4300b581236b3f705d/omnibase_core-0.47.86.tar.gz", hash = "sha256:146806166e1648a010e1e26bc2055d35c3338e504b6cba9f69bd6cd8555b5143", size = 13041727, upload-time = "2026-12-03T08:22:57.39Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/dd/db/650baa8a22d69cd6914160c7b868d3b7da5ebd332bce43df38fe41e69fd8/omnibase_core-0.47.81-py3-none-any.whl", hash = "sha256:cf9ee3d78a7a613fbca3173eb19169ab0a1a5697ed3b8f3082b9f4ca82de2f51", size = 9140613, upload-time = "2026-11-26T08:17:11.684Z" },
+    { url = "https://files.pythonhosted.org/packages/0d/07/efc9f0fa175a48126e0595529fca931713e95ebb79537553db90dbf04ac4/omnibase_core-0.47.86-py3-none-any.whl", hash = "sha256:207a042076b99b8a866ce62610b0d051584ca9f1d0bff6e30ba62cd06575735e", size = 9175365, upload-time = "2026-12-03T08:22:53.971Z" },
 ]
 
 [[package]]
