@@ -12,7 +12,7 @@ repos:
   # allowlist: each hook passes over the whole tree. no-naive-timestamp is not listed because it
   # refuses code already in the tree.
   - repo: https://github.com/OmniNode-ai/omnibase_core
-    rev: dev-20261111183916-a85cb916d4c1
+    rev: dev-20261204090203-a458b53dca3c
     hooks:
       - id: declared-timeout-reaches-call
       - id: no-time-bound-truncation
@@ -32,7 +32,7 @@ repos:
 
   # Stub implementation detection — sourced from omnibase_core (OMN-5599)
   - repo: https://github.com/OmniNode-ai/omnibase_core
-    rev: dev-20261111183916-a85cb916d4c1
+    rev: dev-20261204090203-a458b53dca3c
     hooks:
       - id: check-dependency-pins
       - id: check-shape-gate-independence
@@ -64,14 +64,14 @@ repos:
   # copy of the checker is deleted. The CI job ai-slop-check runs the same core
   # module at the same tag.
   - repo: https://github.com/OmniNode-ai/omnibase_core
-    rev: dev-20261111183916-a85cb916d4c1
+    rev: dev-20261204090203-a458b53dca3c
     hooks:
       - id: canonical-file-shape
         args: [--rules, file-shape]
       - id: check-ai-slop
         stages: [pre-commit]
   - repo: https://github.com/OmniNode-ai/omnibase_core
-    rev: dev-20261111183916-a85cb916d4c1
+    rev: dev-20261204090203-a458b53dca3c
     hooks:
       - id: no-noncanonical-lifecycle-classes
         args: [--allowlist, .onex_ratchets/noncanonical_class_allowlist.yaml, src/omnibase_spi]
@@ -82,7 +82,7 @@ repos:
   # public-runner-placement in .github/workflows/ci.yml; keep this rev equal to
   # that job's release.
   - repo: https://github.com/OmniNode-ai/omnibase_core
-    rev: dev-20261111183916-a85cb916d4c1
+    rev: dev-20261204090203-a458b53dca3c
     hooks:
       - id: check-public-runner-placement
         args: [--repo, omnibase_spi, --visibility, public]
@@ -109,7 +109,7 @@ repos:
   # omnibase_core (OMN-20074, OCC retirement S8: same hook ids, no longer pulled from
   # the change-control repository)
   - repo: https://github.com/OmniNode-ai/omnibase_core
-    rev: a85cb916d4c1334b63877da178bbfbf3023f168a
+    rev: a458b53dca3c6795185d00d69a29b2af04b3861a
     hooks:
       - id: no-hardcoded-topics
         # Pre-existing violations — pending migration to canonical topic constants.
@@ -132,7 +132,7 @@ repos:
   # OMN-19183 plan task A3.x: shrink-only baseline config/hardcoded_model_config_baseline.yaml;
   # no inline suppression marker; pin must equal core_ref in .github/workflows/hardcoded-model-config.yml.
   - repo: https://github.com/OmniNode-ai/omnibase_core
-    rev: a85cb916d4c1334b63877da178bbfbf3023f168a
+    rev: a458b53dca3c6795185d00d69a29b2af04b3861a
     hooks:
       - id: check-hardcoded-model-config-compute
 
@@ -453,7 +453,7 @@ repos:
   # repo's own architecture-handshakes/validator-requirements-baseline.yaml.
   # Re-pin rev to the merged-dev SHA once the omnibase_core export PR lands.
   - repo: https://github.com/OmniNode-ai/omnibase_core
-    rev: dev-20261111183916-a85cb916d4c1
+    rev: dev-20261204090203-a458b53dca3c
     hooks:
       - id: validate-validator-requirements
         args:
