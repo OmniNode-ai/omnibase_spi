@@ -649,10 +649,71 @@ jobs:
     permissions:
       contents: read
 
+  # OMN-26670: an omnibase_spi change is installed into its consumers (omnimarket and
+  # omnibase_infra at their dev heads) before it can merge. The logic is omnibase_core's
+  # node_consumer_install_check_effect, reached through core's reusable workflow at a
+  # dev-merge tag; the consumer list and bounds are core's overlay. A docs-only diff skips
+  # every step of the called job. The scope is read from the same diff base on every event,
+  # so a pull request and the merge queue agree on whether the check runs.
+  # Required CI Summary checks the reusable job, displayed in GitHub Actions as
+  # "consumer-install-check / Consumer Install Check (OMN-26670)".
+  consumer-check-scope:
+    name: Consumer Check Scope
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      docs_only: ${{ steps.scope.outputs.docs_only }}
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Read whether the diff is docs-only
+        id: scope
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+          MQ_BASE: ${{ github.event.merge_group.base_sha }}
+          PUSH_BEFORE: ${{ github.event.before }}
+        run: |
+          set -u
+          base="${PR_BASE:-${MQ_BASE:-${PUSH_BEFORE:-}}}"
+          if [ -z "$base" ] || ! git cat-file -e "${base}^{commit}" 2>/dev/null; then
+            echo "docs_only=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          files="$(git diff --name-only "$(git merge-base "$base" HEAD)" HEAD)"
+          if [ -n "$files" ] && ! printf '%s\n' "$files" | grep -Evq '^(docs/|.*\.(md|rst)$)'; then
+            echo "docs_only=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "docs_only=false" >> "$GITHUB_OUTPUT"
+          fi
+
+  consumer-install-check:
+    needs: [consumer-check-scope]
+    uses: OmniNode-ai/omnibase_core/.github/workflows/consumer-install-check.yml@dev-20261203194951-40e2639ab6b0
+    with:
+      candidate-distribution: omnibase-spi
+      omnibase-core-ref: dev-20261203194951-40e2639ab6b0
+      docs-only: ${{ needs.consumer-check-scope.outputs.docs_only }}
+    permissions:
+      contents: read
+
   ci-summary:
     name: CI Summary
     runs-on: ubuntu-latest
-    needs: [build-and-verify, tests-gate, spi-validation-gate, no-noncanonical-lifecycle-classes, canonical-file-shape, public-runner-placement, dependency-pins]
+    needs:
+      - build-and-verify
+      - tests-gate
+      - spi-validation-gate
+      - no-noncanonical-lifecycle-classes
+      - canonical-file-shape
+      - public-runner-placement
+      - dependency-pins
+      - consumer-install-check
     if: always()
     steps:
       - name: Check all jobs passed
@@ -664,6 +725,7 @@ jobs:
           CANONICAL_FILE_SHAPE_RESULT: ${{ needs.canonical-file-shape.result }}
           DEPENDENCY_PINS_RESULT: ${{ needs.dependency-pins.result }}
           PUBLIC_RUNNER_PLACEMENT_RESULT: ${{ needs.public-runner-placement.result }}
+          CONSUMER_INSTALL_CHECK_RESULT: ${{ needs.consumer-install-check.result }}
         run: |
           # OMN-15304: this aggregator previously read `needs.*.result` only
           # through `contains(needs.*.result, 'failure'|'cancelled'|'skipped')`.
@@ -715,4 +777,5 @@ jobs:
           check_result "public-runner-placement" "${PUBLIC_RUNNER_PLACEMENT_RESULT}"
           # OMN-22360: only success passes; every other result fails closed.
           check_result "dependency-pins" "${DEPENDENCY_PINS_RESULT}"
+          check_result "consumer-install-check" "${CONSUMER_INSTALL_CHECK_RESULT}"
           echo "All required jobs passed"
