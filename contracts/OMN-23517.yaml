@@ -6,6 +6,13 @@ is_seam_ticket: false
 interface_change: true
 interfaces_touched:
   - "protocols"
+context:
+  ac_binding_provenance:
+    dod-omn23517-ac2-accepted-20261130t0545z:
+      - label: AC2
+        criterion_hash: 9ecaf16696a947e627273e2a905309372c53b854a079b4e152d0e6df9181d1f1
+        proposed_by: lane=dod-closeout-bind-2026-11-30T0545Z-c2
+        accepted_by: lane=dod-closeout-accept-2026-11-30T0545Z-c2
 requirements:
   - id: "req-omn23517-retain-run-artifacts-request"
     statement: "omnibase_spi must declare the request of the retain_run_artifacts provisioning step as a frozen wire model, so a transport in omnimarket can implement the step the remote-lane runner script performs."
@@ -14,6 +21,8 @@ requirements:
         statement: 'AC1: omnibase_spi defines ModelLaneRetainRunArtifactsRequest (host, lane, run_id, lab_work_root, receipt_json, ledger_text, keep_days at least 1, delete, timeout_seconds) and ProtocolLaneHostTransport.retain_run_artifacts takes it and returns ModelLaneHostStepResult -- falsifier: `uv run pytest tests/unit/protocols/conformance/test_lane_retain_request.py tests/unit/protocols/conformance/test_conformance.py tests/test_protocol_snapshot.py -q --no-cov -p no:randomly`, which fails on the base where the model does not exist.'
       - id: "AC2"
         statement: 'AC2: the request refuses an empty lane, a keep_days below 1 and a non-positive timeout, and refuses extra fields -- falsifier: `uv run pytest tests/unit/protocols/conformance/test_lane_retain_request.py -q --no-cov -p no:randomly`, its refusal cases.'
+      - id: "AC4"
+        statement: 'AC4: the omnibase_core pins in .pre-commit-config.yaml, the workflows and tests/ci agree on one release tag, so the dependency-pins hook passes -- falsifier: `uv run pytest tests/ci/test_public_runner_placement_omn19998.py -q --no-cov -p no:randomly`, which fails when CORE_TAG and the hook pin differ.'
 evidence_requirements:
   - kind: "tests"
     description: "The retain request tests, the lane host transport conformance checks and the protocol snapshot test."
@@ -29,6 +38,7 @@ dod_evidence:
     checks:
       - check_type: "test_passes"
         check_value: "uv run pytest tests/unit/protocols/conformance/test_lane_retain_request.py tests/unit/protocols/conformance/test_conformance.py tests/test_protocol_snapshot.py -q --no-cov -p no:randomly"
+        cwd: "."
     binds_ac: ["AC1"]
   - id: "dod-omn23517-retain-request-refusals"
     description: "AC2: an empty lane, keep_days 0, a zero timeout and an extra field are each refused."
@@ -36,4 +46,21 @@ dod_evidence:
     checks:
       - check_type: "test_passes"
         check_value: "uv run pytest tests/unit/protocols/conformance/test_lane_retain_request.py -q --no-cov -p no:randomly"
+        cwd: "."
     binds_ac: ["AC2"]
+  - id: "dod-omn23517-ac2-accepted-20261130t0545z"
+    description: "AC2: an empty lane, keep_days 0, a zero timeout and an extra field are each refused."
+    source: "manual"
+    checks:
+      - check_type: "test_passes"
+        check_value: "uv run pytest tests/unit/protocols/conformance/test_lane_retain_request.py -q --no-cov -p no:randomly"
+        cwd: "."
+    binds_ac: ["AC2"]
+  - id: "dod-omn23517-core-pins-agree"
+    description: "AC4: the job and the hook run the same omnibase_core release after the pin bump to dev-20261204090203."
+    source: "manual"
+    checks:
+      - check_type: "test_passes"
+        check_value: "uv run pytest tests/ci/test_public_runner_placement_omn19998.py -q --no-cov -p no:randomly"
+        cwd: "."
+    binds_ac: ["AC4"]
