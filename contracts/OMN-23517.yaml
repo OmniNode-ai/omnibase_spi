@@ -26,8 +26,9 @@ requirements:
         statement: 'AC1: omnibase_spi defines ModelLaneRetainRunArtifactsRequest (host, lane, run_id, lab_work_root, receipt_json, ledger_text, keep_days at least 1, delete, timeout_seconds) and ProtocolLaneHostTransport.retain_run_artifacts takes it and returns ModelLaneHostStepResult -- falsifier: `uv run pytest tests/unit/protocols/conformance/test_lane_retain_request.py tests/unit/protocols/conformance/test_conformance.py tests/test_protocol_snapshot.py -q --no-cov -p no:randomly`, which fails on the base where the model does not exist.'
       - id: "AC2"
         statement: 'AC2: the request refuses an empty lane, a keep_days below 1 and a non-positive timeout, and refuses extra fields -- falsifier: `uv run pytest tests/unit/protocols/conformance/test_lane_retain_request.py -q --no-cov -p no:randomly`, its refusal cases.'
-      - id: "AC4"
-        statement: 'AC4: the omnibase_core pins in .pre-commit-config.yaml, the workflows and tests/ci agree on one release tag, so the dependency-pins hook passes -- falsifier: `uv run pytest tests/ci/test_public_runner_placement_omn19998.py -q --no-cov -p no:randomly`, which fails when CORE_TAG and the hook pin differ.'
+      - id: "AC3"
+        statement: |-
+          AC3: integrated: omnimarket's ssh lane host transport implements retain_run_artifacts with the model from the released spi and the parity harness shows the retention line the runner script prints for one recorded lane start, read on a lab host -- falsifier: the lab host's printed LANE-RETENTION line for that lane's run
 evidence_requirements:
   - kind: "tests"
     description: "The retain request tests, the lane host transport conformance checks and the protocol snapshot test."
@@ -77,3 +78,30 @@ dod_evidence:
         check_value: "uv run pytest tests/ci/test_public_runner_placement_omn19998.py -q --no-cov -p no:randomly"
         cwd: "."
     binds_ac: ["AC4"]
+  - id: "dod-omn23517-ac3-live-criterion"
+    description: "AC3: bound to the ticket's own falsifier; the omnimarket transport and the lab read are not delivered by this pull request, so unproven until the check passes."
+    source: "manual"
+    execution_scope: local_done_gate
+    checks:
+      - check_type: "command"
+        check_value: "echo \"UNPROVEN: no check runs the ticket falsifier yet -- falsifier: the lab host's printed LANE-RETENTION line for that lane's run\"; exit 1"
+    binds_ac: ["AC3"]
+    ac_bindings:
+      - label: "AC3"
+        criterion_hash: "c3be815bf9bbd0824d8756601a0aadb98cf2cd790683f4022d870477c31e1f3e"
+        proposed_by: "lane=q-reacc467-0705c"
+  - id: "dod-omn23517-ac4-retirement"
+    description: >-
+      Retires the AC4 claim of dod-omn23517-core-pins-agree. The live ticket OMN-23517 carries AC1 to AC3 and no AC4 (read 2026-12-05T06:37:23Z), so the omnibase_core pin agreement is no longer a criterion of it and the declaration of AC4 is removed from the requirements. The item keeps the pin test it ran as a regression guard and binds no criterion.
+    source: "manual"
+    checks:
+      - check_type: "test_passes"
+        check_value: "uv run pytest tests/ci/test_public_runner_placement_omn19998.py -q --no-cov -p no:randomly"
+        cwd: "."
+    supersedes_ac_binding:
+      - item: "dod-omn23517-core-pins-agree"
+        label: "AC4"
+        reason_kind: "no_longer_applicable"
+        reason: "The live ticket carries AC1 to AC3; AC4 was removed from it after the contract was accepted, so nothing on the ticket replaces it. The pin test still runs in dod-omn23517-core-pins-agree."
+        retired_by: "q-reacc467-0705c"
+        retired_at: "2026-12-05T06:42:00Z"
