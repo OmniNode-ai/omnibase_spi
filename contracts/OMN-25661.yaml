@@ -7,6 +7,13 @@ summary: The caller runs on pull_request for the existing activity types and bra
 is_seam_ticket: false
 interface_change: false
 interfaces_touched: []
+context:
+  ac_binding_provenance:
+    dod-omn25661-ac2-accepted-20261206t1945z:
+      - label: AC2
+        criterion_hash: 0ca63ac25529de26c29c38bc2d50bac2e3949c5d2527f3941cb8afd95a4b7651
+        proposed_by: lane=dod-closeout-bind-2026-12-06T1945Z-c3
+        accepted_by: lane=dod-closeout-accept-2026-12-06T1945Z-c3
 requirements:
   - id: req-repo-evidence-caller-trigger
     statement: Run the Repo Evidence Gate caller on pull_request and verify the workflow with the focused caller tests.
@@ -35,6 +42,15 @@ dod_evidence:
         cwd: .
   - id: dod-omn25661-ac2-caller-contract-tests
     description: The focused tests pin the pull_request trigger, its filters and the read-only caller job.
+    source: manual
+    binds_ac: [AC2]
+    checks:
+      - check_type: test_passes
+        check_value: uv run pytest tests/ci/test_repo_evidence_caller_omn20074.py -q --no-cov
+        cwd: .
+  - id: dod-omn25661-ac2-accepted-20261206t1945z
+    description: >-
+      AC2: the caller tests pin exactly the pull_request trigger, its types and branches and the single repo-evidence job; they fail with the pre-merge workflow restored (1 failure) and pass at origin/dev.
     source: manual
     binds_ac: [AC2]
     checks:
