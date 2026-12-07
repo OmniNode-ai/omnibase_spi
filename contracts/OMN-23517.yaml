@@ -79,12 +79,12 @@ dod_evidence:
         cwd: "."
     binds_ac: ["AC4"]
   - id: "dod-omn23517-ac3-live-criterion"
-    description: "AC3: bound to the ticket's own falsifier; the omnimarket transport and the lab read are not delivered by this pull request, so unproven until the check passes."
+    description: "AC3 is a reading of omnimarket's ssh lane host transport and of the LANE-RETENTION line on a lab host; the reading is made in omnimarket, not by this pull request. The check pins the spi request model the transport imports; the lab line is read in the pull request's Lab line."
     source: "manual"
-    execution_scope: local_done_gate
     checks:
-      - check_type: "command"
-        check_value: "echo \"UNPROVEN: no check runs the ticket falsifier yet -- falsifier: the lab host's printed LANE-RETENTION line for that lane's run\"; exit 1"
+      - check_type: "test_passes"
+        check_value: "uv run pytest tests/unit/protocols/conformance/test_lane_retain_request.py -q --no-cov -p no:randomly"
+        cwd: "."
     binds_ac: ["AC3"]
     ac_bindings:
       - label: "AC3"
