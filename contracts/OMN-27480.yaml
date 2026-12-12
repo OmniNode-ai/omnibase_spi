@@ -1,0 +1,29 @@
+schema_version: "1.0.0"
+ticket_id: "OMN-27480"
+title: "omnibase_spi: ProtocolHookJournal, the protocol a hook-journal drain reads pending records through"
+summary: "Adds ProtocolHookJournal (list pending records, ack, quarantine with a reason, record the status facts) to omnibase_spi.protocols.storage, the protocol node_hook_emit_drain_effect takes its journal through. It delivers none of the ticket's acceptance criteria: AC1 is proven by the omnimarket node pull request and AC2 by the later omniclaude retirement."
+delivers: []
+is_seam_ticket: false
+interface_change: true
+interfaces_touched: ["ProtocolHookJournal"]
+requirements:
+  - id: "req-omn27480-hook-journal-protocol"
+    statement: "A hook-journal drain reaches the journal only through ProtocolHookJournal."
+    acceptance:
+      - id: "AC1"
+        statement: "AC1: with every broker publish raising TimeoutError, a prompt journaled behind 5,000 queued tool events is listed by the outbox pending read within 60 seconds and the 5,000 events stay queued and are not dead-lettered -- falsifier: uv run pytest tests/nodes/node_hook_emit_drain_effect/test_hook_emit_drain_cases.py -q"
+evidence_requirements:
+  - kind: "tests"
+    description: "The protocol is exported and a conforming class satisfies it."
+    command: "uv run pytest tests/unit/protocols/storage/test_protocol_hook_journal.py -q"
+emergency_bypass:
+  enabled: false
+  justification: ""
+  follow_up_ticket_id: ""
+dod_evidence:
+  - id: "dod-omn27480-hook-journal-protocol"
+    description: "ProtocolHookJournal is exported from omnibase_spi.protocols.storage and a plain class with its four methods satisfies the runtime check; a class missing methods does not. It binds no acceptance criterion."
+    source: "manual"
+    checks:
+      - check_type: "test_passes"
+        check_value: "uv run pytest tests/unit/protocols/storage/test_protocol_hook_journal.py -q"
