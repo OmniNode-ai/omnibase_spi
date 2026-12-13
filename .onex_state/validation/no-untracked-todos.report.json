@@ -1,0 +1,26 @@
+{
+  "report_id": "e5fa8890-d84b-4a9c-84b2-23f71b0fdcfb",
+  "profile": "default",
+  "overall_status": "PASS",
+  "required_validators": [],
+  "findings": [],
+  "metrics": {
+    "total": 0,
+    "pass_count": 0,
+    "warn_count": 0,
+    "fail_count": 0,
+    "error_count": 0,
+    "skip_count": 0,
+    "not_applicable_count": 0,
+    "missing_count": 0,
+    "advisory_count": 0
+  },
+  "provenance": {
+    "generated_at": "2026-12-12T18:10:36.006483+00:00",
+    "request_id": null,
+    "schema_version": "1.0",
+    "validators_run": [
+      "no-untracked-todos"
+    ]
+  }
+}

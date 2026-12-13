@@ -1,0 +1,4 @@
+{"kind":"run","validator_name":"no-hardcoded-topics","report_ref":"bc479280-df7e-4426-a589-d2a415fde261","emitted_at":"2026-12-12T18:09:45.909576+00:00","verdict":"PASS","fired_count":0,"severity":null,"rule_name":null,"location":null}
+{"kind":"run","validator_name":"no-hardcoded-topics","report_ref":"b2dd9821-0617-41c8-897a-d15a27ad7635","emitted_at":"2026-12-12T18:10:10.693056+00:00","verdict":"PASS","fired_count":0,"severity":null,"rule_name":null,"location":null}
+{"kind":"run","validator_name":"no-hardcoded-topics","report_ref":"81409d11-ffa9-4b0c-9d56-0e2039f82a19","emitted_at":"2026-12-12T18:10:20.272248+00:00","verdict":"PASS","fired_count":0,"severity":null,"rule_name":null,"location":null}
+{"kind":"run","validator_name":"no-hardcoded-topics","report_ref":"9b55a09e-56c1-4860-ab45-ba29f84155eb","emitted_at":"2026-12-12T18:10:35.619140+00:00","verdict":"PASS","fired_count":0,"severity":null,"rule_name":null,"location":null}
