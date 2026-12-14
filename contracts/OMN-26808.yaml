@@ -1,0 +1,36 @@
+# SPDX-FileCopyrightText: 2025 OmniNode.ai Inc.
+# SPDX-License-Identifier: MIT
+schema_version: "1.0.0"
+ticket_id: "OMN-26808"
+title: "MCP adapters: one contract block and swappable client transports, with Cognee first"
+summary: >-
+  omnibase_spi gains the two transport protocols the generated MCP adapters need: ProtocolMcpClientTransport (one send method over the Core MCP client request and response) and ProtocolMcpCallTransport (the one-method call seam of a generated adapter handler). It is one task of the epic and proves neither of the epic's own criteria, which need the lab receipt of the tool calls and the closing of every first-slice child.
+delivers: [AC26808002]
+requirements:
+  - id: req-omn26808-transport-protocols
+    statement: "omnibase_spi defines the swappable MCP client transport protocols as runtime-checkable Protocols exported from omnibase_spi.protocols.mcp."
+    acceptance:
+      - id: AC26808002
+        statement: "AC26808002: omnibase_spi.protocols.mcp exports runtime-checkable ProtocolMcpClientTransport and ProtocolMcpCallTransport, and a conforming fake passes isinstance while a class missing the method fails -- falsifier: uv run pytest tests/unit/protocols/mcp/test_protocol_mcp_client_transport.py fails at the merge base, where the modules do not exist."
+is_seam_ticket: false
+interface_change: false
+interfaces_touched: []
+evidence_requirements:
+  - kind: "tests"
+    description: "The two transport protocols import, are runtime-checkable and exported; the test fails at the merge base and passes on the change."
+    command: "uv run pytest tests/unit/protocols/mcp/test_protocol_mcp_client_transport.py -q"
+emergency_bypass:
+  enabled: false
+  justification: ""
+  follow_up_ticket_id: ""
+dod_evidence:
+  - id: "dod-omn26808-spi-transport-protocols"
+    description: >-
+      The transport protocol test file passes at the head and fails at the merge base, where the protocol modules do not exist.
+    source: "manual"
+    binds_ac:
+      - AC26808002
+    checks:
+      - check_type: "test_passes"
+        check_value: "uv run pytest tests/unit/protocols/mcp/test_protocol_mcp_client_transport.py -q"
+        cwd: "."
