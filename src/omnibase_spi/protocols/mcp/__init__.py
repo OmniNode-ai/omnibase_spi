@@ -51,6 +51,12 @@ Architecture:
     - Service discovery enables dynamic coordination
 """
 
+from omnibase_spi.protocols.mcp.protocol_mcp_call_transport import (
+    ProtocolMcpCallTransport,
+)
+from omnibase_spi.protocols.mcp.protocol_mcp_client_transport import (
+    ProtocolMcpClientTransport,
+)
 from omnibase_spi.protocols.mcp.protocol_mcp_discovery import (
     ProtocolMCPDiscovery,
     ProtocolMCPServiceDiscovery,
@@ -91,6 +97,8 @@ from omnibase_spi.protocols.mcp.protocol_tool_discovery_service import (
 )
 
 __all__ = [
+    "ProtocolMcpCallTransport",
+    "ProtocolMcpClientTransport",
     "ProtocolMCPDiscovery",
     "ProtocolMCPHandler",
     "ProtocolMCPHealthMonitor",
