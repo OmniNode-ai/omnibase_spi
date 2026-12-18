@@ -27,6 +27,9 @@ concurrency:
 
 jobs:
   release:
+    permissions:
+      contents: write
+      id-token: write
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -101,9 +104,7 @@ jobs:
       - name: Publish to PyPI
         if: ${{ !inputs.sync_only }}
         run: |
-          uv publish --token "$UV_PUBLISH_TOKEN" dist/*.whl dist/*.tar.gz
-        env:
-          UV_PUBLISH_TOKEN: ${{ secrets.PYPI_TOKEN }}
+          uv publish --trusted-publishing always dist/*.whl dist/*.tar.gz
 
       - name: Generate checksums
         if: ${{ !inputs.sync_only }}
