@@ -1,0 +1,36 @@
+# SPDX-FileCopyrightText: 2025 OmniNode.ai Inc.
+# SPDX-License-Identifier: MIT
+schema_version: "1.0.0"
+ticket_id: "OMN-27884"
+title: "Release publishing to PyPI uses trusted publishing and no token"
+summary: >-
+  The omnibase_spi release workflow publishes with PyPI trusted publishing: the release job holds id-token write, uv publish runs with trusted-publishing always, and no PYPI_TOKEN or UV_PUBLISH_TOKEN is read.
+delivers: [AC27884001]
+requirements:
+  - id: req-omn27884-trusted-publishing
+    statement: "The release workflow publishes to PyPI through trusted publishing with no token."
+    acceptance:
+      - id: AC27884001
+        statement: "AC27884001: release.yml grants id-token write, runs uv publish with --trusted-publishing always, and reads no PYPI_TOKEN or UV_PUBLISH_TOKEN -- falsifier: the grep check fails at the merge base, where the token is passed."
+is_seam_ticket: false
+interface_change: false
+interfaces_touched: []
+evidence_requirements:
+  - kind: "ci"
+    description: "release.yml uses trusted publishing and carries no token."
+    command: "grep -q -- '--trusted-publishing always' .github/workflows/release.yml"
+emergency_bypass:
+  enabled: false
+  justification: ""
+  follow_up_ticket_id: ""
+dod_evidence:
+  - id: "dod-omn27884-trusted-publishing"
+    description: >-
+      release.yml has id-token write and trusted publishing, and no token reference remains; fails at the merge base.
+    source: "manual"
+    binds_ac:
+      - AC27884001
+    checks:
+      - check_type: "test_passes"
+        check_value: "uv run pytest tests/ci/test_release_trusted_publishing_omn27884.py -q"
+        cwd: "."
