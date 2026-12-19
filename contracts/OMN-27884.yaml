@@ -16,7 +16,7 @@ is_seam_ticket: false
 interface_change: false
 interfaces_touched: []
 evidence_requirements:
-  - kind: "command"
+  - kind: "ci"
     description: "release.yml uses trusted publishing and carries no token."
     command: "grep -q -- '--trusted-publishing always' .github/workflows/release.yml"
 emergency_bypass:
