@@ -31,6 +31,6 @@ dod_evidence:
     binds_ac:
       - AC27884001
     checks:
-      - check_type: "command"
-        check_value: "grep -q 'id-token: write' .github/workflows/release.yml && grep -q -- '--trusted-publishing always' .github/workflows/release.yml && ! grep -qE 'PYPI_TOKEN|UV_PUBLISH_TOKEN' .github/workflows/release.yml"
+      - check_type: "test_passes"
+        check_value: "uv run pytest tests/ci/test_release_trusted_publishing_omn27884.py -q"
         cwd: "."
