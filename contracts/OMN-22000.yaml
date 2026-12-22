@@ -37,3 +37,9 @@ dod_evidence:
       - check_type: "test_passes"
         check_value: "uv run pytest tests/test_protocol_snapshot.py tests/unit/test_doc_protocol_imports.py -q --no-cov -p no:randomly"
     binds_ac: ["AC2"]
+  - id: "dod-omn22000-command-runner"
+    description: "The command runner protocol test file passes at the head and fails at the merge base, where the module does not exist. It binds no criterion of the ticket; all three are tested in omnimarket."
+    source: "manual"
+    checks:
+      - check_type: "test_passes"
+        check_value: "uv run pytest tests/unit/protocols/effects/test_protocol_command_runner.py -q --no-cov -p no:randomly"

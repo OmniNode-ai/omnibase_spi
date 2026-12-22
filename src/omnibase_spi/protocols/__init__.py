@@ -222,6 +222,7 @@ from omnibase_spi.protocols.discovery import (
 from omnibase_spi.protocols.effects import (
     LiteralEffectCategory,
     LiteralEffectId,
+    ProtocolCommandRunner,
     ProtocolEffect,
     ProtocolGitRemote,
     ProtocolPrimitiveEffectExecutor,
@@ -570,6 +571,7 @@ __all__ = [
     "ProtocolClock",
     "ProtocolClusterCoordinator",
     "ProtocolCodeHost",
+    "ProtocolCommandRunner",
     "ProtocolCommunicationBridge",
     "ProtocolComputeNode",
     "ProtocolContainer",

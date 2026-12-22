@@ -5,6 +5,7 @@
 
 This module defines effect execution interfaces for the ONEX kernel:
 
+- ``ProtocolCommandRunner``: one synchronous command run
 - ``ProtocolEffect``: synchronous effect boundary (ordering guarantee)
 - ``ProtocolPrimitiveEffectExecutor``: async primitive effects (kernel dispatch)
 - ``ProtocolGitHubPRPollerEffect``: GitHub PR triage state poller (internal issue)
@@ -13,6 +14,9 @@ This module defines effect execution interfaces for the ONEX kernel:
 - ``ProtocolLinearSnapshotEffect``: Linear workspace snapshot poller (internal issue)
 """
 
+from omnibase_spi.protocols.effects.protocol_command_runner import (
+    ProtocolCommandRunner,
+)
 from omnibase_spi.protocols.effects.protocol_effect import ProtocolEffect
 from omnibase_spi.protocols.effects.protocol_git_hook_effect import (
     ProtocolGitHookEffect,
@@ -33,6 +37,7 @@ from omnibase_spi.protocols.effects.protocol_primitive_effect_executor import (
 __all__ = [
     "LiteralEffectCategory",
     "LiteralEffectId",
+    "ProtocolCommandRunner",
     "ProtocolEffect",
     "ProtocolGitHookEffect",
     "ProtocolGitRemote",
