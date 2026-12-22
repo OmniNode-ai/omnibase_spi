@@ -2,6 +2,7 @@ schema_version: "1.0.0"
 ticket_id: "OMN-22000"
 title: "ProtocolClock placed in omnibase_spi (omnibase_spi half of W1.6a Protocol placement)"
 summary: "The clock protocol that omnimarket nodes declare in protocol_dependencies was defined in omnimarket.protocols. This change defines it in the omnibase_spi core protocol domain, with the export, the snapshot entry and the doc counts, so that the omnimarket half can re-point every consumer and contract reference at the dev-merge tag that carries it."
+delivers: [AC4]
 is_seam_ticket: false
 interface_change: true
 interfaces_touched:
@@ -14,6 +15,11 @@ requirements:
         statement: "AC1: ProtocolClock resolves from omnibase_spi.protocols.core.protocol_clock, omnibase_spi.protocols.core and omnibase_spi.protocols as one object, and an object with now() passes isinstance while an object without it does not -- falsifier: uv run pytest tests/unit/protocols/core/test_protocol_clock.py"
       - id: "AC2"
         statement: "AC2: the protocol signature snapshot holds ProtocolClock and the stamped protocol counts match the live count -- falsifier: uv run pytest tests/test_protocol_snapshot.py tests/unit/test_doc_protocol_imports.py"
+  - id: "req-omn22000-spi-command-runner"
+    statement: "omnibase_spi must define the command-runner protocol of node_claim_resolver in its effects protocol domain."
+    acceptance:
+      - id: "AC4"
+        statement: "AC4: omnibase_spi.protocols.effects exports runtime-checkable ProtocolCommandRunner and ProtocolCommandResult, the home for the node_claim_resolver command-runner protocol (the omnibase_spi slice of this ticket) -- falsifier: uv run pytest tests/unit/protocols/effects/test_protocol_command_runner.py in omnibase_spi fails at the merge base, where the module does not exist"
 evidence_requirements:
   - kind: "tests"
     description: "The clock protocol tests, the snapshot test and the documentation count test."
@@ -37,3 +43,10 @@ dod_evidence:
       - check_type: "test_passes"
         check_value: "uv run pytest tests/test_protocol_snapshot.py tests/unit/test_doc_protocol_imports.py -q --no-cov -p no:randomly"
     binds_ac: ["AC2"]
+  - id: "dod-omn22000-command-runner"
+    description: "The command runner protocol test file passes at the head and fails at the merge base, where the module does not exist. It binds AC4 only; AC1, AC2 and AC3 of the ticket are tested in omnimarket."
+    source: "manual"
+    checks:
+      - check_type: "test_passes"
+        check_value: "uv run pytest tests/unit/protocols/effects/test_protocol_command_runner.py -q --no-cov -p no:randomly"
+    binds_ac: ["AC4"]

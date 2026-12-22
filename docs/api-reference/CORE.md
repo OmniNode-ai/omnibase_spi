@@ -430,6 +430,22 @@ class ProtocolVersionManager(Protocol):
     ) -> dict[str, bool]: ...
 ```
 
+### Command Runner Protocol
+
+`ProtocolCommandRunner` and `ProtocolCommandResult` are exported from `omnibase_spi.protocols.effects`.
+
+```python
+@runtime_checkable
+class ProtocolCommandRunner(Protocol):
+    """One synchronous command run."""
+
+    synchronous_execution: ClassVar[bool]
+
+    def __call__(
+        self, args: Sequence[str], *, cwd: str | None, timeout: int
+    ) -> ProtocolCommandResult: ...
+```
+
 ### Clock Protocol
 
 ```python
