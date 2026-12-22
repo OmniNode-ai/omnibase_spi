@@ -2420,6 +2420,70 @@
       "return_type": "bool"
     }
   },
+  "ProtocolCommandResult": {
+    "__eq__": {
+      "kind": "method",
+      "parameters": {
+        "value": {
+          "type": "<empty>"
+        }
+      },
+      "return_type": "<empty>"
+    },
+    "__ge__": {
+      "kind": "method",
+      "parameters": {
+        "value": {
+          "type": "<empty>"
+        }
+      },
+      "return_type": "<empty>"
+    },
+    "__gt__": {
+      "kind": "method",
+      "parameters": {
+        "value": {
+          "type": "<empty>"
+        }
+      },
+      "return_type": "<empty>"
+    },
+    "__hash__": {
+      "kind": "method",
+      "parameters": {},
+      "return_type": "<empty>"
+    },
+    "__le__": {
+      "kind": "method",
+      "parameters": {
+        "value": {
+          "type": "<empty>"
+        }
+      },
+      "return_type": "<empty>"
+    },
+    "__lt__": {
+      "kind": "method",
+      "parameters": {
+        "value": {
+          "type": "<empty>"
+        }
+      },
+      "return_type": "<empty>"
+    },
+    "returncode": {
+      "kind": "property",
+      "return_type": "int"
+    },
+    "stderr": {
+      "kind": "property",
+      "return_type": "str"
+    },
+    "stdout": {
+      "kind": "property",
+      "return_type": "str"
+    }
+  },
   "ProtocolCommandRunner": {
     "__call__": {
       "kind": "method",
@@ -2434,7 +2498,7 @@
           "type": "int"
         }
       },
-      "return_type": "CompletedProcess[str]"
+      "return_type": "ProtocolCommandResult"
     },
     "__eq__": {
       "kind": "method",
@@ -2485,6 +2549,10 @@
         }
       },
       "return_type": "<empty>"
+    },
+    "synchronous_execution": {
+      "kind": "attribute",
+      "type": "ClassVar[bool]"
     }
   },
   "ProtocolCommunicationBridge": {

@@ -8,18 +8,43 @@ process itself, so a test or a lab binding can swap it for a recorded one.
 """
 
 from collections.abc import Sequence
-from typing import TYPE_CHECKING, Protocol, runtime_checkable
+from typing import ClassVar, Protocol, runtime_checkable
 
-if TYPE_CHECKING:
-    from subprocess import CompletedProcess
+
+@runtime_checkable
+class ProtocolCommandResult(Protocol):
+    """What a finished command leaves behind.
+
+    A ``subprocess.CompletedProcess[str]`` satisfies it.
+    """
+
+    @property
+    def returncode(self) -> int:
+        """Exit status of the command."""
+        ...
+
+    @property
+    def stdout(self) -> str:
+        """Captured standard output."""
+        ...
+
+    @property
+    def stderr(self) -> str:
+        """Captured standard error."""
+        ...
 
 
 @runtime_checkable
 class ProtocolCommandRunner(Protocol):
     """One synchronous command run.
 
-    ``isinstance`` checks only that the object is callable, not its signature.
+    A runner is an object that declares ``synchronous_execution = True`` and is
+    callable; a bare function does not satisfy the protocol. The flag is read by
+    the SPI validator to exempt the call from the async-by-default rule.
+    ``isinstance`` does not check the call signature.
     """
+
+    synchronous_execution: ClassVar[bool]
 
     def __call__(
         self,
@@ -27,9 +52,9 @@ class ProtocolCommandRunner(Protocol):
         *,
         cwd: str | None,
         timeout: int,
-    ) -> "CompletedProcess[str]":
+    ) -> ProtocolCommandResult:
         """Run ``args`` in ``cwd`` under ``timeout`` seconds and return the result."""
         ...
 
 
-__all__ = ["ProtocolCommandRunner"]
+__all__ = ["ProtocolCommandResult", "ProtocolCommandRunner"]
