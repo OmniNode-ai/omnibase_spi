@@ -119,4 +119,4 @@ dod_evidence:
     binds_ac:
       - AC8
 context:
-  core_validation_requirement: omnibase-core @ git+https://github.com/OmniNode-ai/omnibase_core@dev-20261204090203-a458b53dca3c
+  core_validation_requirement: omnibase-core @ git+https://github.com/OmniNode-ai/omnibase_core@dev-20261224081724-5675d0abca05
