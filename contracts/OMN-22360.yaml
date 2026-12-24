@@ -5,6 +5,7 @@ summary: SPI consumes the core dependency-pin workflow and hook at one dev-merge
 is_seam_ticket: false
 interface_change: false
 interfaces_touched: []
+delivers: [AC8]
 requirements:
   - id: req-omn22360-spi-wiring
     statement: SPI runs the existing core validator with its pinned policy and fixes its reported hook revisions.
