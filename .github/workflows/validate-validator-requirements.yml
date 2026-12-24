@@ -35,7 +35,7 @@ jobs:
         with:
           repository: OmniNode-ai/omnibase_core
           # Same immutable core tag as the fleet-gate hook (OMN-22360).
-          ref: dev-20261204090203-a458b53dca3c
+          ref: dev-20261224081724-5675d0abca05
           path: omnibase_core
           token: ${{ secrets.OMNIBASE_CORE_TOKEN || secrets.GITHUB_TOKEN }}
 

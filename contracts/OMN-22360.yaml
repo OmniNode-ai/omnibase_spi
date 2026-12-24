@@ -5,6 +5,7 @@ summary: SPI consumes the core dependency-pin workflow and hook at one dev-merge
 is_seam_ticket: false
 interface_change: false
 interfaces_touched: []
+delivers: [AC8]
 requirements:
   - id: req-omn22360-spi-wiring
     statement: SPI runs the existing core validator with its pinned policy and fixes its reported hook revisions.
@@ -118,5 +119,13 @@ dod_evidence:
         check_value: uv run --frozen pytest tests/ci/test_dependency_pins_wired_omn22360.py -q --no-cov -k stub_validator
     binds_ac:
       - AC8
+  - id: dod-omn22360-spi-pins-inside-bound-20261224
+    description: 'AC8 (SPI): every core hook rev and the locked omnibase-core are inside the policy bounds after the move to dev-20261224081724-5675d0abca05.'
+    source: manual
+    checks:
+      - check_type: command
+        check_value: uv run --frozen pre-commit run check-dependency-pins --all-files
+    binds_ac:
+      - AC8
 context:
-  core_validation_requirement: omnibase-core @ git+https://github.com/OmniNode-ai/omnibase_core@dev-20261204090203-a458b53dca3c
+  core_validation_requirement: omnibase-core @ git+https://github.com/OmniNode-ai/omnibase_core@dev-20261224081724-5675d0abca05

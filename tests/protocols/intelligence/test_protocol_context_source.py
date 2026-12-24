@@ -39,6 +39,9 @@ class _FixedSource:
         assert request.revision
         return ModelContextSourceResult(
             status=EnumContextSourceStatus.UNRESOLVED,
+            has_more=False,
+            entry_counts={},
+            leg_timings_ms={},
         )
 
 

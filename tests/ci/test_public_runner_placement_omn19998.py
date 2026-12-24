@@ -34,7 +34,7 @@ HOSTED_LABEL = re.compile(r"^(ubuntu|windows|macos)-[\w.\-]+$", re.IGNORECASE)
 JOB_ID = "public-runner-placement"
 JOB_NAME = "Public Runner Placement (OMN-19998)"
 HOOK_ID = "check-public-runner-placement"
-CORE_TAG = "dev-20261204090203-a458b53dca3c"
+CORE_TAG = "dev-20261224081724-5675d0abca05"
 
 
 def _load(path: Path) -> dict[Any, Any]:
