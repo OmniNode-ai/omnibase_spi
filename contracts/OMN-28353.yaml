@@ -1,0 +1,37 @@
+# SPDX-FileCopyrightText: 2025 OmniNode.ai Inc.
+# SPDX-License-Identifier: MIT
+schema_version: "1.0.0"
+ticket_id: OMN-28353
+title: "The omnibase_spi validator requirements step and normalization-symmetry hook check again, and the SPI purity step can fail"
+summary: >-
+  The validator requirements step and the normalization-symmetry hook run the core node runtimes instead of modules with no __main__ block, and the SPI purity step no longer runs under continue-on-error. AC2 stays open.
+delivers: [AC1]
+is_seam_ticket: false
+interface_change: false
+interfaces_touched: []
+requirements:
+  - id: req-omn28353-checks-run
+    statement: Each of the three SPI checks runs its checker and can fail.
+    acceptance:
+      - id: AC1
+        statement: "AC1: the omnibase_spi validator requirements step and normalization-symmetry hook run their checker, and its SPI purity step can fail -- falsifier: `uv run pytest tests/ci/test_ci_checks_run.py -q -k spi_steps_run` fails at the merge base"
+      - id: AC2
+        statement: "AC2: integrated: on a lab host, at the merged commit, each repaired command refuses a planted bad sample and passes or lists the tree -- falsifier: on the lab host, read back, a repaired command exits 0 on its planted bad sample or prints no result line"
+evidence_requirements:
+  - kind: tests
+    description: Run the test of the two module targets and the purity step.
+    command: uv run --frozen pytest tests/ci/test_ci_checks_run.py -q --no-cov -p no:randomly -k spi_steps_run
+emergency_bypass:
+  enabled: false
+  justification: ""
+  follow_up_ticket_id: ""
+dod_evidence:
+  - id: dod-omn28353-spi-steps-run
+    description: Both module targets have a __main__ block, the symmetry hook passes src, and the purity step has no continue-on-error.
+    source: manual
+    execution_scope: hosted_and_local
+    binds_ac: [AC1]
+    checks:
+      - check_type: test_passes
+        check_value: uv run --frozen pytest tests/ci/test_ci_checks_run.py -q --no-cov -p no:randomly -k spi_steps_run
+        cwd: .

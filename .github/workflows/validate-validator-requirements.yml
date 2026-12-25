@@ -46,7 +46,7 @@ jobs:
         run: |
           cd omnibase_core
           uv sync --all-extras
-          uv run python -m omnibase_core.validation.validator_requirements_consumer \
+          uv run python -m omnibase_core.nodes.node_requirements_consumer_check_compute.runtime_requirements_consumer_check \
             --repo omnibase_spi \
             --repo-root .. \
             --spec ../architecture-handshakes/validator-requirements.yaml \
