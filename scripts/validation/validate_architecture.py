@@ -41,13 +41,11 @@ import sys
 from dataclasses import dataclass, field
 from pathlib import Path
 
-# Type aliases for clarity
-type LineNumber = int
-type ClassName = str
+from timeout_utils import load_script_setting
 
 # Default maximum protocols per file before flagging as a violation
 # This allows domain-cohesive groupings while catching overly large files
-DEFAULT_MAX_PROTOCOLS = 15
+DEFAULT_MAX_PROTOCOLS = load_script_setting("max_protocols_per_file")
 
 
 @dataclass

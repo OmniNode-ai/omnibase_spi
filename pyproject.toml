@@ -366,6 +366,10 @@ uv_http_timeout_seconds = 600          # UV_HTTP_TIMEOUT of the contract-validat
 file_analysis_timeout_seconds = 30
 ast_parsing_timeout_seconds = 10
 rule_execution_timeout_seconds = 5
+# Numbers of the validation scripts (OMN-28401)
+max_protocols_per_file = 15          # validate_architecture.py
+fail_loud_lookback_lines = 6         # validate_precommit_fail_loud.py
+violation_context_lines = 2          # spi_validator context shown around a finding
 
 # (pre-commit hook id, pre-commit repo URL, CI requirement source, validator module [for audit])
 # rows checked by validate_precommit_pin_parity.py: both sides must pin the same immutable ref

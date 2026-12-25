@@ -8,6 +8,8 @@ import ast
 import time
 from typing import Any
 
+from timeout_utils import load_script_setting
+
 from .ast_checks import (
     class_declares_synchronous_execution,
     count_generic_complexity,
@@ -46,8 +48,6 @@ class ComprehensiveSPIValidator(ast.NodeVisitor):
         # exempting all its methods from the async-by-default rule (SPI005).
         self.current_class_synchronous: bool = False
         self.imports: dict[str, str] = {}
-        self.type_checking_imports: set[str] = set()
-        self.forward_references: set[str] = set()
 
         self.analysis_start_time = time.time()
         self.node_count = 0
@@ -61,7 +61,8 @@ class ComprehensiveSPIValidator(ast.NodeVisitor):
         except Exception:
             self.source_lines = []
 
-    def _get_context_lines(self, line_number: int, context_size: int = 2) -> list[str]:
+    def _get_context_lines(self, line_number: int) -> list[str]:
+        context_size = load_script_setting("violation_context_lines")
         start = max(0, line_number - context_size - 1)
         end = min(len(self.source_lines), line_number + context_size)
         return [line.rstrip() for line in self.source_lines[start:end]]
@@ -115,10 +116,6 @@ class ComprehensiveSPIValidator(ast.NodeVisitor):
 
     def visit_ImportFrom(self, node: ast.ImportFrom) -> None:
         if node.module:
-            if node.module == "typing" and any(
-                alias.name == "TYPE_CHECKING" for alias in node.names
-            ):
-                self.type_checking_imports.add("TYPE_CHECKING")
             for alias in node.names:
                 full_name = f"{node.module}.{alias.name}"
                 as_name = alias.asname or alias.name
@@ -131,18 +128,6 @@ class ComprehensiveSPIValidator(ast.NodeVisitor):
                         "Use omnibase_spi.protocols imports or typing imports only",
                         tags=["namespace", "isolation"],
                     )
-        self.generic_visit(node)
-
-    def visit_If(self, node: ast.If) -> None:
-        if (
-            isinstance(node.test, ast.Name)
-            and node.test.id == "TYPE_CHECKING"
-            and "TYPE_CHECKING" in self.type_checking_imports
-        ):
-            for child in ast.walk(node):
-                if isinstance(child, ast.ImportFrom) and child.module:
-                    for alias in child.names:
-                        self.forward_references.add(alias.asname or alias.name)
         self.generic_visit(node)
 
     def visit_ClassDef(self, node: ast.ClassDef) -> None:

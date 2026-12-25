@@ -40,6 +40,7 @@ from pathlib import Path
 from typing import Any
 
 import yaml
+from timeout_utils import load_script_setting
 
 SUPPRESS_MARKER = "fail-loud-ok"
 
@@ -51,7 +52,6 @@ SUPPRESS_MARKER = "fail-loud-ok"
 # (e.g. "explicit approval receipt present -- allowed").
 _DEGRADE_RE = re.compile(r"not\s+found", re.IGNORECASE)
 _EXIT_ZERO_RE = re.compile(r"\bexit\s+0\b")
-_WINDOW = 6  # lines of look-back from an `exit 0` for a degrade signal
 
 # Env-var-name shapes commonly used for undocumented gate bypasses. There is
 # no sanctioned bypass (OMN-20074): a gate that must let something through
@@ -79,7 +79,8 @@ def _scan_text(source: str, label: str) -> list[str]:
         if _is_suppressed(line):
             continue
 
-        window_start = max(0, idx - _WINDOW)
+        # lines of look-back from an `exit 0` for a degrade signal
+        window_start = max(0, idx - load_script_setting("fail_loud_lookback_lines"))
         window = lines[window_start : idx + 1]
         if any(_DEGRADE_RE.search(w) and not _is_suppressed(w) for w in window):
             violations.append(

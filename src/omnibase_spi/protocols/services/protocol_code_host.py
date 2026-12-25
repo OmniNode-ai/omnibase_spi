@@ -163,7 +163,7 @@ class ProtocolCodeHost(Protocol):
         self,
         repo: str,
         state: str = "open",
-        limit: int = 50,
+        limit: int = ...,
     ) -> list[dict[str, ContextValue]]:
         """List pull requests for a repository.
 

@@ -106,7 +106,7 @@ class ProtocolCodeRepository(Protocol):
         ...
 
     async def list_prs(
-        self, repo: str, state: str = "open", limit: int = 50
+        self, repo: str, state: str = "open", limit: int = ...
     ) -> list["ModelPullRequest"]:
         """List pull requests for a repository.
 

@@ -538,7 +538,7 @@ class ProtocolProjector(Protocol):
         domain: str,
         sequence: int,
         *,
-        batch_size: int = 1000,
+        batch_size: int = ...,
         confirmed: bool = False,
     ) -> int:
         """
