@@ -2390,7 +2390,7 @@
       "kind": "async_method",
       "parameters": {
         "limit": {
-          "default": "50",
+          "default": "Ellipsis",
           "type": "int"
         },
         "repo": {
@@ -8381,7 +8381,7 @@
           "type": "omnibase_core.models.graph.model_graph_traversal_filters.ModelGraphTraversalFilters | None"
         },
         "max_depth": {
-          "default": "1",
+          "default": "Ellipsis",
           "type": "int"
         },
         "relationship_types": {
@@ -16240,7 +16240,7 @@
       "kind": "async_method",
       "parameters": {
         "batch_size": {
-          "default": "1000",
+          "default": "Ellipsis",
           "type": "int"
         },
         "confirmed": {
@@ -19762,7 +19762,7 @@
           "type": "dict[str, omnibase_spi.protocols.types.protocol_base_types.ProtocolContextValue] | None"
         },
         "limit": {
-          "default": "50",
+          "default": "Ellipsis",
           "type": "int"
         }
       },
@@ -21219,7 +21219,7 @@
           "type": "float | None"
         },
         "top_k": {
-          "default": "10",
+          "default": "Ellipsis",
           "type": "int"
         }
       },
@@ -21259,7 +21259,7 @@
       "kind": "async_method",
       "parameters": {
         "batch_size": {
-          "default": "100",
+          "default": "Ellipsis",
           "type": "int"
         },
         "embeddings": {
