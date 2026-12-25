@@ -369,7 +369,7 @@ class ProtocolVectorStoreHandler(Protocol):
         self,
         embeddings: list[ModelEmbedding],
         index_name: str | None = None,
-        batch_size: int = 100,
+        batch_size: int = ...,
     ) -> ModelVectorBatchStoreResult:
         """
         Store multiple embeddings efficiently in a batch operation.
@@ -410,7 +410,7 @@ class ProtocolVectorStoreHandler(Protocol):
             Using inappropriate batch sizes can cause performance degradation,
             timeouts, or memory issues. Recommended ranges:
 
-                - Qdrant: 100-1000 vectors per batch (default 100 is good)
+                - Qdrant: 100-1000 vectors per batch (100 is a good start)
                 - Pinecone: 100 vectors max per upsert request (hard limit)
                 - Weaviate: 100-500 vectors per batch
                 - Milvus: 100-1000 vectors per batch
@@ -447,7 +447,7 @@ class ProtocolVectorStoreHandler(Protocol):
     async def query_similar(
         self,
         query_vector: list[float],
-        top_k: int = 10,
+        top_k: int = ...,
         index_name: str | None = None,
         filter_metadata: ModelVectorMetadataFilter | None = None,
         include_metadata: bool = True,

@@ -1,0 +1,41 @@
+# SPDX-FileCopyrightText: 2025 OmniNode.ai Inc.
+# SPDX-License-Identifier: MIT
+schema_version: "1.0.0"
+ticket_id: OMN-28401
+title: "The omnibase_spi tree passes the hardcoded-model-config guard at the pinned core release, and the test job enforces it"
+summary: >-
+  The numbers the widened guard reports leave the protocol signatures and the validation scripts, the unused markdown link check config is removed, and a unit test runs the guard over the whole tree. No baseline entry is added. AC3 and AC4 stay open.
+delivers: [AC1, AC2]
+is_seam_ticket: false
+interface_change: false
+interfaces_touched: []
+requirements:
+  - id: req-omn28401-whole-tree
+    statement: The whole tracked tree passes the guard and the test job refuses a finding.
+    acceptance:
+      - id: AC1
+        statement: "AC1: the guard run over the whole omnibase_spi tree at the pinned core release passes and no baseline entry is added -- falsifier: `uv run pytest tests/unit/validation/test_hardcoded_model_config_whole_tree.py -q` fails at the merge base"
+      - id: AC2
+        statement: "AC2: a test inside the required test job refuses a tree holding a finding outside the baseline -- falsifier: `uv run pytest tests/unit/validation/test_hardcoded_model_config_whole_tree.py -q -k planted` fails"
+      - id: AC3
+        statement: "AC3: the hardcoded-model-config context is a required status check on the omnibase_spi dev branch -- falsifier: .github/required-checks.yaml on dev holds no row for the context"
+      - id: AC4
+        statement: "AC4: integrated: on the merged dev commit, a later pull request shows the hardcoded-model-config job and CI Summary both succeeding -- falsifier: a read-back of its head checks shows either other than success"
+evidence_requirements:
+  - kind: tests
+    description: Run the whole-tree guard test and its positive control.
+    command: uv run --frozen pytest tests/unit/validation/test_hardcoded_model_config_whole_tree.py -q --no-cov -p no:randomly
+emergency_bypass:
+  enabled: false
+  justification: ""
+  follow_up_ticket_id: ""
+dod_evidence:
+  - id: dod-omn28401-whole-tree
+    description: The guard passes on the whole tree and refuses a planted limit literal.
+    source: manual
+    execution_scope: hosted_and_local
+    binds_ac: [AC1, AC2]
+    checks:
+      - check_type: test_passes
+        check_value: uv run --frozen pytest tests/unit/validation/test_hardcoded_model_config_whole_tree.py -q --no-cov -p no:randomly
+        cwd: .

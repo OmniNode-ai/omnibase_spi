@@ -25,7 +25,6 @@ allowed_top_level:
   - ".github"
   - ".gitignore"
   - ".kb-doc-gate.yaml"
-  - ".markdown-link-check.json"
   - ".mypy.ini"
   - ".onex_ratchets"
   - ".pre-commit-config-push.yaml"

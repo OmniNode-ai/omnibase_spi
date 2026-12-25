@@ -90,7 +90,7 @@ class ProtocolProjectTracker(Protocol):
     # -- Domain operations --
 
     async def list_issues(
-        self, filters: dict[str, str] | None = None, limit: int = 50
+        self, filters: dict[str, str] | None = None, limit: int = ...
     ) -> list["ModelIssue"]:
         """List issues matching optional filters.
 
@@ -158,7 +158,7 @@ class ProtocolProjectTracker(Protocol):
         """
         ...
 
-    async def search_issues(self, query: str, limit: int = 50) -> list["ModelIssue"]:
+    async def search_issues(self, query: str, limit: int = ...) -> list["ModelIssue"]:
         """Search issues by text query.
 
         Args:
@@ -199,7 +199,7 @@ class ProtocolProjectTracker(Protocol):
         """
         ...
 
-    async def list_projects(self, limit: int = 50) -> list["ModelProject"]:
+    async def list_projects(self, limit: int = ...) -> list["ModelProject"]:
         """List projects accessible to the current user.
 
         Args:

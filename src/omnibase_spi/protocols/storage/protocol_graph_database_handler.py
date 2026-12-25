@@ -612,7 +612,7 @@ class ProtocolGraphDatabaseHandler(Protocol):
         start_node_id: str | int,
         relationship_types: list[str] | None = None,
         direction: str = "outgoing",
-        max_depth: int = 1,
+        max_depth: int = ...,
         filters: ModelGraphTraversalFilters | None = None,
     ) -> ModelGraphTraversalResult:
         """

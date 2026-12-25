@@ -112,7 +112,7 @@ class ProtocolArtifactStore(Protocol):
 
     # -- Listing --
 
-    async def list(self, prefix: str = "", limit: int = 1000) -> list[str]:
+    async def list(self, prefix: str = "", limit: int = ...) -> list[str]:
         """List artifact keys matching a prefix.
 
         Args:

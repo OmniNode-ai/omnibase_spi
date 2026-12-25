@@ -129,7 +129,7 @@ class ProtocolTicketService(Protocol):
     async def list_tickets(
         self,
         filters: dict[str, ContextValue] | None = None,
-        limit: int = 50,
+        limit: int = ...,
     ) -> list[dict[str, ContextValue]]:
         """List tickets matching optional filters.
 
