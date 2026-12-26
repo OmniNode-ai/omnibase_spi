@@ -1,3 +1,15 @@
+## v0.23.17 (2026-12-26)
+
+### Release
+- Cut omnibase-spi from dev at 0.23.17 by the scheduled release train.
+- 3 release-relevant commit(s) merged since v0.23.16.
+- Opened by the release train, which cuts only when the repo's declared lab-evidence premise holds for the exact candidate commit.
+
+### Included Since v0.23.16
+- fix: the tree passes the hardcoded-model-config guard and the test job enforces it (#477)
+- feat: add ProtocolCommandRunner to omnibase_spi (#474)
+- : add the MCP client transport protocols (#471)
+
 ## v0.23.16 (2026-11-11)
 
 ### Release
