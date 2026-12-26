@@ -18,6 +18,7 @@ from tests.unit.validation.test_hardcoded_model_config_whole_tree import (
 pytestmark = pytest.mark.unit
 
 __all__ = [
+    "pytestmark",
     "test_guard_refuses_a_planted_limit_literal",
     "test_whole_tree_has_no_finding_outside_the_baseline",
 ]
