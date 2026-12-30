@@ -1,0 +1,2 @@
+# What the report-only proof gate step installs to run the node (OMN-26671).
+pydantic>=2
