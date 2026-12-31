@@ -149,6 +149,16 @@ gates:
     skip_semantics: never
     rationale: "Fleet validator-requirements gate. Live required status check on omnibase_spi dev branch protection only (verified 2026-07-25)."
 
+  - name: "hardcoded-model-config / hardcoded-model-config"
+    mode: REQUIRED
+    branch: dev
+    producer_kind: cross_repo
+    caller_workflow: hardcoded-model-config.yml
+    caller_job: hardcoded-model-config
+    cross_repo_ref: "OmniNode-ai/omniclaude/.github/workflows/hardcoded-model-config-reusable.yml@3872de5b8f679de3833584e49c0392be6181ac2c"
+    skip_semantics: never
+    rationale: "OMN-28401 hardcoded model-config guard. Live required status check on omnibase_spi dev branch protection only (verified 2026-12-31)."
+
   - name: "Lint & Format"
     mode: REQUIRED
     producer_kind: local

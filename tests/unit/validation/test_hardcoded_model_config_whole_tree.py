@@ -15,11 +15,13 @@ import sys
 from pathlib import Path
 
 import pytest
+import yaml
 
 pytestmark = pytest.mark.unit
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
 BASELINE = "config/hardcoded_model_config_baseline.yaml"
+REQUIRED_CONTEXT = "hardcoded-model-config / hardcoded-model-config"
 GUARD_MODULE = (
     "omnibase_core.validation.hardcoded_model_config.runtime_hardcoded_model_config"
 )
@@ -58,3 +60,18 @@ def test_guard_refuses_a_planted_limit_literal(tmp_path: Path) -> None:
 
     assert result.returncode == 1, result.stdout + result.stderr
     assert "planted.py:1:" in result.stdout
+
+
+def test_required_checks_manifest_lists_the_guard_context() -> None:
+    manifest = yaml.safe_load(
+        (REPO_ROOT / ".github/required-checks.yaml").read_text(encoding="utf-8")
+    )
+    rows = [gate for gate in manifest["gates"] if gate["name"] == REQUIRED_CONTEXT]
+
+    assert [(row["mode"], row["branch"]) for row in rows] == [("REQUIRED", "dev")]
+    workflow = yaml.safe_load(
+        (REPO_ROOT / ".github/workflows" / rows[0]["caller_workflow"]).read_text(
+            encoding="utf-8"
+        )
+    )
+    assert rows[0]["caller_job"] in workflow["jobs"]
